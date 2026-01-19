@@ -1,0 +1,94 @@
+// 1. Definimos la Interfaz/Clase Base (Punto b del examen)
+abstract class Hamburguesa {
+    String descripcion = "Hamburguesa Desconocida";
+    
+    public String getDescripcion() {
+        return descripcion;
+    }
+    
+    public abstract double getCosto(); // Método abstracto para el costo
+}
+
+// 2. Implementación Base: La Hamburguesa Simple
+class HamburguesaSimple extends Hamburguesa {
+    public HamburguesaSimple() {
+        descripcion = "Hamburguesa Simple";
+    }
+    // @Override proporcionar su propia implementación específica para un método que ya está definido en su clase
+    @Override
+    public double getCosto() {
+        return 50.0; // Precio base en pesos
+    }
+}
+
+// 3. El Decorador Abstracto (Punto c del examen)
+// Esta clase obliga a que los ingredientes envuelvan a una hamburguesa
+abstract class IngredienteDecorator extends Hamburguesa {
+    protected Hamburguesa hamburguesa;
+    @Override
+    public abstract String getDescripcion();
+}
+
+// 4. Decoradores Concretos (Ingredientes)
+class Queso extends IngredienteDecorator {
+    public Queso(Hamburguesa h) { this.hamburguesa = h; }
+    
+    @Override
+    public String getDescripcion() {
+        return hamburguesa.getDescripcion() + ", Queso";
+    }
+    
+    @Override
+    public double getCosto() {
+        return hamburguesa.getCosto() + 10.0;
+    }
+}
+
+class Jamon extends IngredienteDecorator {
+    public Jamon(Hamburguesa h) { this.hamburguesa = h; }
+    
+    @Override
+    public String getDescripcion() {
+        return hamburguesa.getDescripcion() + ", Jamón";
+    }
+    
+    @Override
+    public double getCosto() {
+        return hamburguesa.getCosto() + 15.0;
+    }
+}
+
+class Piña extends IngredienteDecorator {
+    public Piña(Hamburguesa h) { this.hamburguesa = h; }
+    
+    @Override
+    public String getDescripcion() {
+        return hamburguesa.getDescripcion() + ", Piña";
+    }
+    
+    @Override
+    public double getCosto() {
+        return hamburguesa.getCosto() + 12.0;
+    }
+}
+
+// 5. Clase Principal para probar (Puntos d y e)
+public class Main {
+    public static void main(String[] args) {
+        // Ejemplo 1: Hamburguesa con Queso
+        Hamburguesa pedido1 = new HamburguesaSimple();
+        pedido1 = new Queso(pedido1);
+        System.out.println("--- Pedido 1 ---");
+        System.out.println("Descripción: " + pedido1.getDescripcion());
+        System.out.println("Costo Total: $" + pedido1.getCosto());
+
+        // Ejemplo 2: Hamburguesa con Todo (Queso, Jamón y Piña)
+        Hamburguesa pedido2 = new HamburguesaSimple();
+        pedido2 = new Queso(pedido2);
+        pedido2 = new Jamon(pedido2);
+        pedido2 = new Piña(pedido2);
+        System.out.println("\n--- Pedido 2 (Especial) ---");
+        System.out.println("Descripción: " + pedido2.getDescripcion());
+        System.out.println("Costo Total: $" + pedido2.getCosto());
+    }
+}
